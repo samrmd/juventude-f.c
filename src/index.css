@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-nike-black: #000000;
+  --color-nike-white: #FFFFFF;
+  --color-nike-volt: #E2FF00;
+  --color-nike-gray: #F5F5F5;
+  --color-nike-darkgray: #111111;
+  
+  /* Re-mapping for Nike Theme */
+  --color-dark-bg: #F5F5F5;
+  --color-dark-card: #FFFFFF;
+  --color-white: #FFFFFF;
+  --color-gray-text: #707070;
+  --color-text-primary: #000000;
+
+  --color-green-field: #000000; /* Re-mapped to black for layout */
+  --color-green-light: #111111;
+  --color-green-lighter: #333333;
+  --color-yellow-accent: #E2FF00;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-nike-black);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-nike-darkgray);
+}

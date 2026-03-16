@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "Player": {
+      "title": "Player",
+      "description": "A player in the team",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nickname": { "type": "string" },
+        "position": { "type": "string" },
+        "number": { "type": "number" },
+        "level": { "type": "number" },
+        "photo": { "type": "string" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "goals": { "type": "number" },
+            "assists": { "type": "number" },
+            "cards": {
+              "type": "object",
+              "properties": {
+                "yellow": { "type": "number" },
+                "red": { "type": "number" }
+              }
+            },
+            "matchesPlayed": { "type": "number" }
+          }
+        },
+        "financial": {
+          "type": "object",
+          "properties": {
+            "balance": { "type": "number" },
+            "history": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "date": { "type": "string" },
+                  "amount": { "type": "number" },
+                  "type": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": ["id", "name", "nickname", "position", "number", "level", "stats", "financial"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "A match played by the team",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string" },
+        "type": { "type": "string" },
+        "playersPerSide": { "type": "number" },
+        "lineup": {
+          "type": "object",
+          "properties": {
+            "teamA": { "type": "array", "items": { "type": "string" } },
+            "teamB": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "attendance": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "score": {
+          "type": "object",
+          "properties": {
+            "teamA": { "type": "number" },
+            "teamB": { "type": "number" }
+          }
+        },
+        "mvp": { "type": "string" }
+      },
+      "required": ["id", "date", "location", "type", "playersPerSide", "lineup", "attendance"]
+    },
+    "TeamStats": {
+      "title": "TeamStats",
+      "description": "Overall team statistics",
+      "type": "object",
+      "properties": {
+        "wins": { "type": "number" },
+        "draws": { "type": "number" },
+        "losses": { "type": "number" }
+      },
+      "required": ["wins", "draws", "losses"]
+    }
+  },
+  "firestore": {
+    "/teams/{teamId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/Player" },
+      "description": "Players in a team"
+    },
+    "/teams/{teamId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Matches played by a team"
+    },
+    "/teams/{teamId}/stats/teamStats": {
+      "schema": { "$ref": "#/entities/TeamStats" },
+      "description": "Overall team statistics"
+    }
+  }
+}
